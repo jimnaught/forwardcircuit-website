@@ -107,3 +107,23 @@ ForwardCircuit Technologies
 ## License
 
 All rights reserved. See the repository license and usage terms.
+
+
+
+## Screenshots
+
+### Homepage
+
+![ForwardCircuit Homepage](docs/screenshots/homepage.png)
+
+### Services
+
+![ForwardCircuit Services](docs/screenshots/services.png)
+
+### Portfolio
+
+![ForwardCircuit Portfolio](docs/screenshots/portfolio.png)
+
+### Contact and Footer
+
+![ForwardCircuit Contact and Footer](docs/screenshots/contact-footer.png)
