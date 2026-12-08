@@ -1,0 +1,318 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>404 | ForwardCircuit Technologies</title>
+
+    <meta name="description" content="The page you are looking for could not be found.">
+
+    <link rel="icon" type="image/png" href="{% static 'images/fc-icon.png' %}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Existing website stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .fc-404-page {
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 45%,
+                    rgba(0, 96, 176, 0.22),
+                    transparent 45%),
+                #001040;
+        }
+
+        .fc-404-page::before,
+        .fc-404-page::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(0, 200, 180, 0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .fc-404-page::before {
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .fc-404-page::after {
+            width: 850px;
+            height: 850px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .fc-404-grid {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.18;
+            background-image:
+                linear-gradient(rgba(0, 200, 180, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 200, 180, 0.08) 1px, transparent 1px);
+            background-size: 55px 55px;
+        }
+
+        .fc-404-brand {
+            position: absolute;
+            top: 35px;
+            left: 7%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fc-404-brand img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            background: white;
+            padding: 3px;
+            border-radius: 9px;
+        }
+
+        .fc-404-brand strong {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            font-size: 19px;
+        }
+
+        .fc-404-brand small {
+            display: block;
+            color: #00C8B4;
+            font-size: 9px;
+            letter-spacing: 4px;
+        }
+
+        .fc-404-content {
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            padding-top: 55px;
+        }
+
+        .fc-404-label {
+            display: inline-block;
+            padding: 9px 18px;
+            border: 1px solid rgba(0, 200, 180, 0.35);
+            border-radius: 30px;
+            color: #00C8B4;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .fc-404-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(130px, 25vw, 240px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -12px;
+            margin: 15px 0;
+            background: linear-gradient(
+                135deg,
+                #FFFFFF 15%,
+                #00C8B4 55%,
+                #0060B0 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 35px rgba(0, 200, 180, 0.15));
+        }
+
+        .fc-404-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #FFFFFF;
+            font-size: clamp(27px, 5vw, 38px);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .fc-404-content p {
+            color: #A9B8CC;
+            max-width: 490px;
+            margin: 0 auto;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .fc-404-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .fc-404-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .fc-404-home {
+            color: #001040;
+            background: #00C8B4;
+            border: 1px solid #00C8B4;
+        }
+
+        .fc-404-home:hover {
+            color: #001040;
+            background: #00E8C8;
+            box-shadow: 0 0 25px rgba(0, 200, 180, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .fc-404-contact {
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .fc-404-contact:hover {
+            color: #00C8B4;
+            border-color: #00C8B4;
+            transform: translateY(-3px);
+        }
+
+        .fc-404-footer {
+            position: absolute;
+            bottom: 25px;
+            color: #71829D;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 576px) {
+            .fc-404-brand {
+                top: 22px;
+                left: 20px;
+            }
+
+            .fc-404-number {
+                letter-spacing: -6px;
+            }
+
+            .fc-404-content p {
+                font-size: 13px;
+            }
+
+            .fc-404-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .fc-404-btn {
+                width: 220px;
+            }
+
+            .fc-404-page::before {
+                width: 350px;
+                height: 350px;
+            }
+
+            .fc-404-page::after {
+                width: 500px;
+                height: 500px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="fc-404-page">
+
+        <div class="fc-404-grid"></div>
+
+        <!-- Company branding -->
+        <a href="/" class="fc-404-brand">
+            <img src="{% static 'images/fc-icon.png' %}"
+                 alt="ForwardCircuit Technologies">
+
+            <div>
+                <strong>ForwardCircuit</strong>
+                <small>TECHNOLOGIES</small>
+            </div>
+        </a>
+
+
+        <!-- Error content -->
+        <div class="fc-404-content">
+
+            <span class="fc-404-label">
+                SIGNAL LOST // ERROR 404
+            </span>
+
+            <div class="fc-404-number">404</div>
+
+            <h1>Looks like you've taken a wrong turn.</h1>
+
+            <p>
+                The page you're looking for seems to have moved,
+                disappeared or never existed. Don't worry,
+                let's get you back on track.
+            </p>
+
+            <div class="fc-404-buttons">
+
+                <a href="/" class="fc-404-btn fc-404-home">
+                    <span>←</span>
+                    Back to Homepage
+                </a>
+
+                <a href="/#contact" class="fc-404-btn fc-404-contact">
+                    Contact Us
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="fc-404-footer">
+            © {% now "Y" %} ForwardCircuit Technologies.
+            All rights reserved.
+        </div>
+
+    </main>
+
+</body>
+</html>

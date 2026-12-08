@@ -1,0 +1,214 @@
+<section class="contact-section" id="contact">
+
+    <div class="container">
+
+        <!-- Section heading -->
+        <div class="contact-heading">
+            <span class="section-eyebrow">
+                <span class="eyebrow-line"></span>
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Have an idea?
+                <span>Let's make it happen.</span>
+            </h2>
+
+            <p>
+                Whether you're a business looking for a technology partner
+                or an individual with an exciting idea, we'd love to hear
+                from you.
+            </p>
+        </div>
+
+
+        <div class="contact-layout">
+
+            <!-- Left side -->
+            <div class="contact-information">
+
+                <span class="contact-intro-label">
+                    START A CONVERSATION
+                </span>
+
+                <h3>
+                    Every great solution
+                    begins with a conversation.
+                </h3>
+
+                <p>
+                    Tell us what you're working on, what challenge you're
+                    facing or what you'd like to create. We'll use your
+                    enquiry to understand your needs and explore how
+                    technology can help.
+                </p>
+
+
+                <div class="contact-points">
+
+                    <div class="contact-point">
+                        <div class="contact-point-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <div>
+                            <h4>Share your idea</h4>
+                            <p>Tell us about your project or challenge.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="contact-point">
+                        <div class="contact-point-icon">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+
+                        <div>
+                            <h4>Explore possibilities</h4>
+                            <p>Let's identify a suitable technology solution.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="contact-point">
+                        <div class="contact-point-icon">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+
+                        <div>
+                            <h4>Move forward</h4>
+                            <p>Take the next step towards bringing your idea to life.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-brand-note">
+                    <span class="contact-brand-symbol">FC</span>
+
+                    <div>
+                        <strong>ForwardCircuit Technologies</strong>
+                        <span>ENGINEERING WHAT'S NEXT.</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Right side: Contact form -->
+            <div class="contact-form-wrapper">
+
+                <div class="contact-form-heading">
+                    <span>YOUR NEXT PROJECT STARTS HERE</span>
+                    <h3>Send us an enquiry</h3>
+                    <p>Complete the form below and tell us a little about what you need.</p>
+                </div>
+
+
+
+
+                <form
+                    method="POST"
+                    action="{% url 'contact_submit' %}"
+                    class="contact-form"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- Full name -->
+                    <div class="contact-form-group">
+                        <label for="{{ contact_form.full_name.id_for_label }}">
+                            Full Name <span>*</span>
+                        </label>
+
+                        {{ contact_form.full_name }}
+
+                        {% for error in contact_form.full_name.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Email and phone -->
+                    <div class="contact-form-row">
+
+                        <div class="contact-form-group">
+                            <label for="{{ contact_form.email.id_for_label }}">
+                                Email Address <span>*</span>
+                            </label>
+
+                            {{ contact_form.email }}
+
+                            {% for error in contact_form.email.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="contact-form-group">
+                            <label for="{{ contact_form.phone_number.id_for_label }}">
+                                Phone Number
+                                <span class="optional-label">(Optional)</span>
+                            </label>
+
+                            {{ contact_form.phone_number }}
+
+                            {% for error in contact_form.phone_number.errors %}
+                                <small class="field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Service -->
+                    <div class="contact-form-group">
+                        <label for="{{ contact_form.service.id_for_label }}">
+                            Service of Interest <span>*</span>
+                        </label>
+
+                        {{ contact_form.service }}
+
+                        {% for error in contact_form.service.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Message -->
+                    <div class="contact-form-group">
+                        <label for="{{ contact_form.message.id_for_label }}">
+                            Tell us about your project <span>*</span>
+                        </label>
+
+                        {{ contact_form.message }}
+
+                        {% for error in contact_form.message.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+
+                    <button type="submit" class="contact-submit">
+                        Send Enquiry
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+
+                    <p class="contact-form-note">
+                        <i class="fa-solid fa-lock"></i>
+                        Your submitted information will be used to respond
+                        to your enquiry.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

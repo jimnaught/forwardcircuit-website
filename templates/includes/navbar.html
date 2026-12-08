@@ -1,0 +1,76 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg fc-navbar sticky-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand fc-brand" href="#home">
+      <div class="fc-brand-mark">
+        <img src="{% static 'images/fc-icon.png' %}" alt="ForwardCircuit">
+      </div>
+
+      <div class="fc-brand-text">
+        <strong>ForwardCircuit</strong>
+        <small>TECHNOLOGIES</small>
+      </div>
+    </a>
+
+    <!-- Mobile toggle -->
+    <button
+      class="navbar-toggler fc-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavigation"
+      aria-controls="mainNavigation"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Navigation links -->
+    <div class="collapse navbar-collapse" id="mainNavigation">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link active" href="#home">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#about">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#services">Services</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="#solutions">Solutions</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#products">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#portfolio">Portfolio</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#process">Our Process</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#contact">Contact</a>
+        </li>
+
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+          <a href="#contact" class="nav-cta">
+            Let's Talk
+            <span>↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

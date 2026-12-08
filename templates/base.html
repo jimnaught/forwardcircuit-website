@@ -1,0 +1,126 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="ForwardCircuit Technologies provides custom software development, web and mobile applications, data analytics, AI solutions and business automation in Zimbabwe."
+    />
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+          content="ForwardCircuit Technologies | Software & AI Solutions">
+
+    <meta property="og:description"
+          content="Custom software development, data analytics, artificial intelligence, mobile applications and business automation.">
+
+    <meta property="og:url"
+          content="https://forwardcircuit.co.zw/">
+
+    <meta property="og:site_name"
+          content="ForwardCircuit Technologies">    
+
+    <meta name="theme-color" content="#001040" />
+
+    <title>
+      {% block title %} ForwardCircuit Technologies | Software & AI Solutions in Zimbabwe {% endblock %}
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="icon"
+      type="image/png"
+      href="{% static 'images/fc-icon.png' %}">
+
+    {% block extra_css %}{% endblock %}
+  </head>
+
+<body>
+
+    <!-- Django Notifications -->
+    {% if messages %}
+        <div class="toast-container" id="toast-container">
+            {% for message in messages %}
+                <div class="fc-toast toast-{{ message.tags }}">
+                    <div class="toast-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div class="toast-content">
+                        <strong>Message sent successfully!</strong>
+                        <p>{{ message }}</p>
+                    </div>
+
+                    <button type="button"
+                            class="toast-close"
+                            onclick="this.parentElement.remove()">
+                        &times;
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Navigation -->
+    {% include 'includes/navbar.html' %}
+
+    <!-- Main content -->
+    <main id="main-content">{% block content %} {% endblock %}</main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+    {% include 'includes/footer.html' %}
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/263780241090?text=Hello%20ForwardCircuit%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact ForwardCircuit on WhatsApp"
+      title="Chat with us on WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </a>
+
+
+  </body>
+</html>

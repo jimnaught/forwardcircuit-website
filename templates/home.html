@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+ForwardCircuit Technologies | Engineering What's Next
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero-section" id="home">
+
+    <!-- Background effects -->
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+
+    <div class="container hero-container">
+
+        <div class="row align-items-center">
+
+            <!-- Left content -->
+            <div class="col-lg-6 hero-content">
+
+                <div class="hero-badge">
+
+                    <span class="status-dot"></span>
+
+                    SOFTWARE
+                    <span>•</span>
+                    DATA
+                    <span>•</span>
+                    AI
+                    <span>•</span>
+                    AUTOMATION
+
+                </div>
+
+
+                <h1 class="hero-title">
+
+                    Engineering
+
+                    <span>What's Next.</span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    We design and develop intelligent software,
+                    data-driven systems and innovative digital
+                    products that help businesses and individuals
+                    move forward.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="#services"
+                       class="btn-fc-primary">
+
+                        Explore Our Services
+
+                        <span>↗</span>
+
+                    </a>
+
+
+                    <a href="#portfolio"
+                       class="btn-fc-outline">
+
+                        <span class="play-icon">▶</span>
+
+                        See Our Work
+
+                    </a>
+
+                </div>
+
+
+                <!-- Small information -->
+                <div class="hero-bottom-info">
+
+                    <div class="hero-info-item">
+
+                        <span class="info-icon">✦</span>
+
+                        <div>
+                            <strong>Intelligent</strong>
+                            <small>Technology</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-info-divider"></div>
+
+
+                    <div class="hero-info-item">
+
+                        <span class="info-icon">⌘</span>
+
+                        <div>
+                            <strong>Innovative</strong>
+                            <small>Solutions</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-info-divider"></div>
+
+
+                    <div class="hero-info-item">
+
+                        <span class="info-icon">↗</span>
+
+                        <div>
+                            <strong>Future</strong>
+                            <small>Focused</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Right visual -->
+            <div class="col-lg-6 hero-visual-column">
+
+                <div class="hero-visual">
+
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+
+
+                    <!-- Central visual -->
+                   <div class="hero-core">
+
+                        <div class="core-ring"></div>
+
+                        <img
+                            src="{% static 'images/fc-icon.png' %}"
+                            alt="ForwardCircuit Technologies"
+                            class="hero-logo">
+
+<!--                    <div class="core-status">
+                            <span></span>
+                            SOFTWARE • DATA • AI
+                        </div>  -->
+
+                    </div> 
+
+
+                    <!-- Floating cards -->
+                    <div class="floating-card card-top">
+
+                        <span class="floating-icon">⌘</span>
+
+                        <div>
+                            <strong>Software</strong>
+                            <small>Development</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card card-left">
+
+                        <span class="floating-icon">▥</span>
+
+                        <div>
+                            <strong>Data</strong>
+                            <small>Analytics</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card card-right">
+
+                        <span class="floating-icon">✧</span>
+
+                        <div>
+                            <strong>Artificial</strong>
+                            <small>Intelligence</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card card-bottom">
+
+                        <span class="floating-icon">▣</span>
+
+                        <div>
+                            <strong>Mobile Apps</strong>
+                            <small>& Digital Products</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Scroll indicator -->
+    <a href="#about" class="scroll-indicator">
+
+        <span class="mouse-shape">
+            <span></span>
+        </span>
+
+        <small>SCROLL TO EXPLORE</small>
+
+        <span class="scroll-arrow">↓</span>
+
+    </a>
+
+</section>
+
+{% include 'includes/about.html' %}
+{% include 'includes/services.html' %}
+{% include 'includes/solutions.html' %}
+{% include 'includes/products.html' %}
+{% include 'includes/portfolio.html' %}
+{% include 'includes/process.html' %}
+{% include 'includes/contact.html' %}
+{% endblock %}
+
+
+
